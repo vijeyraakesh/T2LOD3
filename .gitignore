@@ -1,0 +1,58 @@
+# This repo holds CODE + small manifests only. Imagery and derived output stay
+# local: panoramas are ~8 GB (and Mapillary imagery is CC-BY-SA, not ours to
+# redistribute), rectified tiles are ~10 GB. Both are reproducible -- the pano
+# ids in data/output/**/panos.csv + candidates.csv + metadata.csv pin exactly
+# which panorama each building used, and every tile is regenerable from those.
+#
+# Nothing here deletes anything: ignored files stay on disk untouched.
+
+# --- panoramas and every derived image -------------------------------------
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+# ...except the texture each reference LoD3 export needs to be viewable
+!data/output/08_export_citygml/**/*.jpg
+
+# --- bulk / regenerable data ------------------------------------------------
+data/output/01_download_metadata/_pano_cache/
+data/output/01_download_metadata/**/mvt_cache/
+# per-building LoD2 splits: regenerable from the Hamburg tiles via
+# 01_download_metadata/split_citygml.py
+data/input/handpicked/
+data/input/wide8km/
+data/input/sweep/
+# OBJ/MTL meshes from stage 05 and the flat texturer
+*.obj
+*.mtl
+*.ply
+
+# --- model weights (RF-DETR checkpoint is 127 MB, over GitHub's file limit) --
+*.pth
+*.ckpt
+*.pt
+*.safetensors
+
+# --- secrets ----------------------------------------------------------------
+# the Mapillary token is passed via --token or $MAPILLARY_TOKEN, never committed
+.env
+*token*.txt
+!handpicked_buildingID.txt
+
+# --- python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.venv-sam3/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# --- editors / OS -----------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

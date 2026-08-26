@@ -1,0 +1,20 @@
+# Normalise line endings so a checkout on Linux (e.g. a university PC pool) gets
+# LF and Windows gets CRLF, without the repo itself carrying mixed endings.
+* text=auto
+
+# Explicitly textual
+*.py    text
+*.md    text
+*.txt   text
+*.csv   text
+*.json  text
+*.gml   text
+*.mtl   text
+*.obj   text
+
+# Explicitly binary -- never touch these
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.pth   binary
+*.ckpt  binary

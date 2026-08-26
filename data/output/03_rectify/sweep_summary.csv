@@ -1,0 +1,38 @@
+building_id,status,n_panos,detail
+DEHHALKAJ0000pPz,ok,79,"Overall coverage: 23.1% of facade grid | Single-camera mode: 79 candidates, best = 1014417290768597 (score 223029.3, coverage 23.1%)"
+DEHHALKA9jX0008N,ok,56,"Overall coverage: 100.0% of facade grid | Single-camera mode: 36 candidates, best = 1433343897883240 (score 11081.7, coverage 100.0%)"
+DEHHALKAJ0000pGL,ok,44,"Overall coverage: 100.0% of facade grid | Single-camera mode: 44 candidates, best = 723239800683768 (score 9043.3, coverage 100.0%)"
+DEHHALKAJ0000osI,ok,40,"Overall coverage: 100.0% of facade grid | Single-camera mode: 40 candidates, best = 1420952049054291 (score 231406.2, coverage 100.0%)"
+DEHHALKAJ0000pH1,ok,38,"Overall coverage: 100.0% of facade grid | Single-camera mode: 37 candidates, best = 734054056060652 (score 71537.6, coverage 100.0%)"
+DEHHALKAJ00059Ei,ok,37,"Overall coverage: 100.0% of facade grid | Single-camera mode: 36 candidates, best = 1457908751871254 (score 55305.6, coverage 100.0%)"
+DEHHALKAJ0000pNZ,rectify-fail,34,"ce.
+  cam_centroid = cam_xys.mean(0)
+D:\Texture2LoD3\test\Lib\site-packages\numpy\core\_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+"
+DEHHALKAJ0000pE7,ok,33,"Overall coverage: 100.0% of facade grid | Single-camera mode: 33 candidates, best = 1452380492568581 (score 130240.6, coverage 100.0%)"
+DEHHALKAJ0000p3w,ok,32,"Overall coverage: 100.0% of facade grid | Single-camera mode: 31 candidates, best = 1509829110008391 (score 106605.4, coverage 100.0%)"
+DEHHALKAJ0000pOA,skip(done),29,
+DEHHALKA4Yl0000J,ok,29,"Overall coverage: 100.0% of facade grid | Single-camera mode: 28 candidates, best = 1180641093829218 (score 191702.7, coverage 100.0%)"
+DEHHALKAJ0000ol1,ok,28,"Overall coverage: 84.0% of facade grid | Single-camera mode: 28 candidates, best = 1673807453330495 (score 57120.8, coverage 84.0%)"
+DEHHALKAJ0000od4,ok,27,"Overall coverage: 100.0% of facade grid | Single-camera mode: 27 candidates, best = 1232428785301213 (score 233898.4, coverage 100.0%)"
+DEHHALKA1NO0002n,ok,27,"Overall coverage: 100.0% of facade grid | Single-camera mode: 26 candidates, best = 674142208975050 (score 161177.6, coverage 100.0%)"
+DEHHALKAJ0000pMZ,ok,26,"Overall coverage: 100.0% of facade grid | Single-camera mode: 26 candidates, best = 4061205344137142 (score 129791.5, coverage 100.0%)"
+DEHHALKAJ0000pcv,rectify-fail,25,"ce.
+  cam_centroid = cam_xys.mean(0)
+D:\Texture2LoD3\test\Lib\site-packages\numpy\core\_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+"
+DEHHALKA10003qv7,ok,23,"Overall coverage: 100.0% of facade grid | Single-camera mode: 23 candidates, best = 3001435150018293 (score 3156.7, coverage 100.0%)"
+DEHHALKA1CE0003g,ok,22,"Overall coverage: 100.0% of facade grid | Single-camera mode: 18 candidates, best = 1086102523055611 (score 267940.7, coverage 100.0%)"
+DEHHALKAJ0000pLi,ok,22,"Overall coverage: 100.0% of facade grid | Single-camera mode: 22 candidates, best = 4068009866849258 (score 222353.4, coverage 100.0%)"
+DEHHALKA4900003B,ok,22,"Overall coverage: 100.0% of facade grid | Single-camera mode: 22 candidates, best = 1251922353258877 (score 25824.6, coverage 100.0%)"
+DEHHALKAJ00011ld,ok,22,"Overall coverage: 79.6% of facade grid | Single-camera mode: 22 candidates, best = 1363299698101871 (score 301028.0, coverage 79.6%)"
+DEHHALKAJ0000p1z,ok,21,"Overall coverage: 100.0% of facade grid | Single-camera mode: 14 candidates, best = 2501378380218651 (score 37422.2, coverage 100.0%)"
+DEHHALKA100056zv,ok,21,"Overall coverage: 100.0% of facade grid | Single-camera mode: 21 candidates, best = 1386397352664479 (score 203609.4, coverage 100.0%)"
+DEHHALKA3rj0008v,ok,21,"Overall coverage: 100.0% of facade grid | Single-camera mode: 21 candidates, best = 740856038912735 (score 216526.9, coverage 100.0%)"
+DEHHALKA1mG000Ei,ok,20,"Overall coverage: 22.5% of facade grid | Single-camera mode: 20 candidates, best = 747285324505536 (score 226125.5, coverage 22.5%)"
+DEHHALKA4R30000v,rectify-fail,20,"xture2LoD3\T2LOD3\03_rectify\model_guided_rectifier.py"", line 162, in pick_facade_walls
+    raise ValueError(""No facade wall meets width threshold."")
+ValueError: No facade wall meets width threshold.
+"

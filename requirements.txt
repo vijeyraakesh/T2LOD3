@@ -1,0 +1,44 @@
+# T2LOD3 -- stages 01, 02, 03, 05, 07, 08
+# (download/discovery, geofov, rectify, CityGML->OBJ, wall texturing, LoD3 export)
+#
+# This is the CPU/geometry half of the pipeline and needs NO torch and NO GPU.
+# The GPU half (stage 04 SAM3 facade isolation, stage 06 openings) has its own
+# environment -- see requirements-sam3.txt. Keep them SEPARATE: stage 04/06 need
+# torch 2.10+cu128 with numpy 2.x, while open3d/pandas here pin numpy 1.26.
+#
+#   python -m venv .venv
+#   .venv\Scripts\activate          # Windows
+#   pip install -r requirements.txt
+#
+# Versions are the ones this pipeline was developed and validated against.
+
+# --- core numerics / imaging (every stage) ---
+numpy==1.26.4
+pandas==3.0.3
+opencv-python==4.11.0.86
+matplotlib==3.11.0
+
+# --- geospatial: UTM<->WGS84, footprints, LoD2 parsing (01, 02, 03, 07) ---
+pyproj==3.7.2
+shapely==2.1.2
+geopandas==1.1.3
+
+# --- Mapillary download + ban-safe vector-tile discovery (stage 01) ---
+requests==2.34.2
+mercantile==1.2.1
+mapbox-vector-tile==2.2.0
+
+# --- CityGML -> OBJ extraction (stage 05, vendored CityGML2OBJs) ---
+lxml==6.0.2
+open3d==0.19.0
+scikit-learn==1.9.0
+triangle==20250106
+
+# --- OPTIONAL: legacy Google Street View downloader ---
+# 01_download_metadata/download_metadata.py only. The GSV path is BROKEN upstream;
+# Mapillary (download_metadata_mapillary.py) is the supported pano source. Install
+# only if you want to run the legacy script.
+# streetlevel==0.12.9
+
+# NOTE: 05_extract_obj/requirements.txt is the upstream CityGML2OBJs freeze,
+# kept as vendored-in. This file supersedes it -- do not install both.

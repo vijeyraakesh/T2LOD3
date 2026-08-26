@@ -1,0 +1,47 @@
+# T2LOD3 -- stages 04 and 06 (SAM3 facade isolation, opening extraction)
+#
+# SEPARATE environment from requirements.txt. These stages need a CUDA GPU and a
+# newer torch/numpy than the geometry half; do not merge the two.
+#
+#   python -m venv .venv-sam3
+#   .venv-sam3\Scripts\activate
+#   pip install -r requirements-sam3.txt --extra-index-url https://download.pytorch.org/whl/cu128
+#
+# HARD VRAM REQUIREMENT: SAM3 image inference needs ~4.6 GB (fp32 weights ~3.3 GB
+# + CUDA context + fixed 1008x1008 activations). It does NOT fit a 4 GB card --
+# it segfaults or OOMs. Tiling does not help (SAM3 always resizes to 1008), and
+# bf16 weights break its autocast. Budget >= 8 GB.
+
+# --- torch (CUDA 12.8 build; use the --extra-index-url above) ---
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+
+# --- numerics / imaging ---
+numpy==2.3.5
+opencv-python==4.10.0.84
+Pillow==12.2.0
+scipy==1.18.0
+
+# --- SAM3: stage 04 facade isolation + stage 06 extract_openings_sam3.py ---
+# Not on PyPI. Clone and install from source:
+#   git clone https://github.com/facebookresearch/sam3
+#   pip install -e ./sam3
+# Validated against sam3==0.1.4.
+#
+# TWO SETUP GOTCHAS (both cost a debugging session -- see the retrospective):
+#  1. The checkpoint `facebook/sam3` is HF-GATED. Accept the model terms on
+#     Hugging Face and `huggingface-cli login` before first run, or
+#     build_sam3_image_model() fails to download.
+#  2. A COPY install (as opposed to `pip install -e`) can ship WITHOUT the
+#     package's assets/ directory, and then the BPE vocab
+#     (bpe_simple_vocab_16e6.txt.gz) is not found. Fix by copying
+#     <repo>/sam3/assets/ into <site-packages>/assets/.
+# sam3==0.1.4
+
+# --- OPTIONAL: legacy RF-DETR window detector (stage 06) ---
+# 06_extract_openings/extract_windows_rfdetr.py only. Superseded by
+# extract_openings_sam3.py, which covers windows AND doors from the same SAM3
+# model. Needs a locally fine-tuned checkpoint that is NOT in this repo
+# (127 MB, exceeds GitHub's file limit); its `door` class does not generalise.
+# Install only to reproduce the original RF-DETR window results.
+# rfdetr==1.8.3
